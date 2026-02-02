@@ -1,59 +1,120 @@
-# opencode-noti
+# ai-noti
 
-> **The answer to: "You hear a notification sound from an OpenCode workflow finishing. Which terminal tab was it?"**
+> **Universal AI notification system for OpenCode, Claude Code, and more**
 
-A cross-platform **clickable notification** plugin for [OpenCode](https://github.com/opencode-ai/opencode) that alerts you when tasks complete, errors occur, or user input is needed — so you can multitask without constantly watching the terminal. Click the notification to jump straight to the correct terminal tab.
+Never miss when your AI assistant needs input or finishes a task. **ai-noti** provides clickable notifications, sound alerts, and terminal notifications across multiple AI coding platforms.
 
 ## Features
 
-- **Clickable Notifications** — Click the notification to instantly focus the correct terminal tab — never guess "which tab was that?" again
-- **System Notifications** — Native desktop notifications on macOS, Linux, and Windows
-- **Sound Alerts** — Custom sound playback with cross-platform audio support
-- **OSC 9 Terminal Notifications** — In-terminal notifications for iTerm2, Ghostty, and compatible terminals
-- **Event-Based Triggers** — Configurable notifications for:
+- **🔔 Universal Platform Support** — Works with OpenCode and Claude Code (more platforms coming)
+- **🖱️ Clickable Notifications** — Click to jump straight to the correct terminal tab
+- **🔊 Sound Alerts** — Custom sound playback with cross-platform audio support
+- **📟 OSC 9 Terminal Notifications** — In-terminal notifications for iTerm2, Ghostty, and compatible terminals
+- **⚙️ Event-Based Triggers** — Configurable notifications for:
   - Task completion
   - Subagent completion
   - Permission requests
   - Questions requiring input
   - Errors
-- **Focus Detection** — Optionally skip notifications when terminal is focused
-- **Project-Aware** — Display project name in notification titles
-- **Debounced Alerts** — Prevents notification spam with smart rate limiting
+- **🎯 Focus Detection** — Optionally skip notifications when terminal is focused
+- **📂 Project-Aware** — Display project name in notification titles
+- **⏱️ Debounced Alerts** — Prevents notification spam with smart rate limiting
 
 ## Installation
 
-Add the plugin to your `opencode.json` or `opencode.jsonc`:
+### For OpenCode
+
+```bash
+# Install the package
+npm install -g @ai-noti/cli
+
+# Run the setup wizard
+ai-noti setup opencode
+```
+
+Or manually add to your `opencode.json`:
 
 ```json
 {
-  "plugin": ["opencode-noti@latest"]
+  "plugin": ["@ai-noti/opencode"]
+}
+```
+
+### For Claude Code
+
+```bash
+# Install the package
+npm install -g @ai-noti/cli
+
+# Run the setup wizard
+ai-noti setup claude
+```
+
+This will add hooks to `~/.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "Stop": "ai-noti notify",
+    "PermissionRequest": "ai-noti notify",
+    "PostToolUseFailure": "ai-noti notify",
+    "SubagentStop": "ai-noti notify"
+  }
 }
 ```
 
 ### Requirements
 
-- Node.js >= 18
-- OpenCode >= 1.0.0
+- **Bun** or **Node.js** >= 18
 - **macOS**: No additional setup required
 - **Linux**: `notify-send` (libnotify) for notifications; `paplay`, `aplay`, `mpv`, or `ffplay` for sound
 - **Windows**: PowerShell (included by default)
 
-## Usage
+## Quick Start
 
-Once installed, the plugin works automatically. It listens to OpenCode events and sends notifications based on your configuration.
+1. **Install globally:**
+   ```bash
+   npm install -g @ai-noti/cli
+   ```
 
-### Default Behavior
+2. **Run setup wizard:**
+   ```bash
+   ai-noti setup
+   ```
 
-By default, notifications are enabled for:
-- ✅ Permission requests
-- ✅ Task completion
-- ✅ Errors
-- ✅ Questions
-- ❌ Subagent completion (disabled to reduce noise)
+3. **Test it works:**
+   ```bash
+   ai-noti test
+   ```
 
-### Configuration
+4. **Customize configuration** (optional):
+   Edit `~/.config/ai-noti/config.json`
 
-Create a configuration file at `~/.config/opencode/opencode-noti.json`:
+## CLI Commands
+
+```bash
+# Setup wizard for platform configuration
+ai-noti setup [opencode|claude]
+
+# Send a test notification
+ai-noti test [--sound <name>]
+
+# Show current configuration
+ai-noti config
+
+# Trigger notification manually
+ai-noti notify --event complete --title "Task" --message "Done!"
+
+# Show version
+ai-noti --version
+
+# Show help
+ai-noti --help
+```
+
+## Configuration
+
+Create or edit `~/.config/ai-noti/config.json`:
 
 ```json
 {
@@ -103,7 +164,7 @@ Create a configuration file at `~/.config/opencode/opencode-noti.json`:
 
 ### Event Shorthand
 
-You can also use a boolean shorthand for events:
+You can use boolean shorthand for events:
 
 ```json
 {
@@ -114,35 +175,90 @@ You can also use a boolean shorthand for events:
 }
 ```
 
+## Architecture
+
+ai-noti is built as a monorepo with three packages:
+
+- **@ai-noti/core** — Shared notification logic (OSC9, system, sound)
+- **@ai-noti/opencode** — OpenCode plugin adapter
+- **@ai-noti/cli** — CLI binary for hooks and manual triggering
+
+This architecture makes it easy to add support for new AI coding platforms.
+
+## Migration from opencode-noti
+
+**Breaking Changes:**
+
+1. **Config path changed:**
+   - Old: `~/.config/opencode/opencode-noti.json`
+   - New: `~/.config/ai-noti/config.json`
+
+2. **Package names changed:**
+   - Old: `opencode-noti`
+   - New: `@ai-noti/opencode` (for OpenCode plugin)
+
+3. **No backward compatibility** — This is a clean break. You'll need to:
+   - Uninstall `opencode-noti`
+   - Install `@ai-noti/opencode`
+   - Move your config to the new path
+   - Update `opencode.json` plugin reference
+
+**Migration steps:**
+
+```bash
+# 1. Backup old config
+cp ~/.config/opencode/opencode-noti.json ~/ai-noti-backup.json
+
+# 2. Uninstall old plugin
+# Remove "opencode-noti" from opencode.json
+
+# 3. Install new version
+npm install -g @ai-noti/cli
+ai-noti setup opencode
+
+# 4. Copy config to new location
+mkdir -p ~/.config/ai-noti
+cp ~/ai-noti-backup.json ~/.config/ai-noti/config.json
+```
+
 ## Development
 
 ```bash
+# Clone the repository
+git clone https://github.com/nguyenphutrong/opencode-noti.git
+cd opencode-noti
+
 # Install dependencies
 bun install
 
-# Run in development mode (watch)
-bun run dev
-
-# Build for production
+# Build all packages
 bun run build
+
+# Run tests
+bun test
+
+# Development mode (watch)
+cd packages/cli && bun run dev
 ```
 
 ### Project Structure
 
 ```
-src/
-├── index.ts          # Plugin entry point
-├── config.ts         # Configuration loader
-├── notify/
-│   ├── sound.ts      # Cross-platform sound playback
-│   ├── system.ts     # System notifications
-│   └── osc9.ts       # Terminal notifications
-└── utils/
-    ├── platform.ts   # Platform detection
-    ├── focus.ts      # Terminal focus detection
-    ├── debounce.ts   # Rate limiting
-    ├── sanitize.ts   # Message sanitization
-    └── tty.ts        # TTY/terminal detection
+packages/
+├── core/                 # @ai-noti/core
+│   ├── src/
+│   │   ├── config.ts     # Configuration loader
+│   │   ├── notify/       # Notification implementations
+│   │   └── utils/        # Utility functions
+│   └── __tests__/
+├── opencode/             # @ai-noti/opencode
+│   └── src/
+│       └── index.ts      # OpenCode plugin adapter
+└── cli/                  # @ai-noti/cli
+    └── src/
+        ├── index.ts      # CLI entry point
+        ├── commands/     # CLI commands
+        └── platforms/    # Platform setup logic
 ```
 
 ## Contributing
@@ -154,16 +270,19 @@ Contributions are welcome! Here's how to get started:
 3. **Install** dependencies: `bun install`
 4. **Create** a feature branch: `git checkout -b feature/your-feature`
 5. **Make** your changes
-6. **Test** locally with `bun run dev`
+6. **Test** locally: `bun test && bun run build`
 7. **Commit** with conventional commits: `feat: add new feature`
 8. **Push** and open a Pull Request
 
-### Coding Standards
+### Adding a New Platform
 
-- TypeScript strict mode
-- Use existing patterns in the codebase
-- Add JSDoc comments for public APIs
-- Test on multiple platforms when possible
+To add support for a new AI coding platform:
+
+1. Create a new package: `packages/your-platform/`
+2. Implement the adapter following the pattern in `packages/opencode/`
+3. Add setup logic in `packages/cli/src/platforms/your-platform.ts`
+4. Update the CLI to support the new platform
+5. Add tests
 
 ## License
 
@@ -174,3 +293,4 @@ MIT © [Trong Nguyen](https://github.com/nguyenphutrong)
 - [GitHub Repository](https://github.com/nguyenphutrong/opencode-noti)
 - [Issue Tracker](https://github.com/nguyenphutrong/opencode-noti/issues)
 - [OpenCode](https://github.com/opencode-ai/opencode)
+- [Claude Code](https://www.anthropic.com/claude)
