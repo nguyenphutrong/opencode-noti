@@ -1,25 +1,17 @@
 {
-  "name": "opencode-noti",
-  "version": "0.0.1",
-  "description": "Notification system for OpenCode",
-  "type": "module",
-  "main": "dist/index.js",
-  "module": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "exports": {
-    ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
-    }
-  },
-  "files": [
-    "dist"
+  "name": "ai-noti",
+  "version": "1.0.0",
+  "description": "Universal AI notification system for OpenCode, Claude Code, and future AI coding platforms",
+  "private": true,
+  "workspaces": [
+    "packages/*"
   ],
+  "type": "module",
   "scripts": {
-    "build": "bun build ./src/index.ts --outdir ./dist --target node && bun run build:types",
-    "build:types": "tsc --emitDeclarationOnly --declaration --outDir dist",
-    "dev": "bun run --watch src/index.ts",
-    "prepublishOnly": "bun run build"
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint"
   },
   "keywords": [
     "opencode",

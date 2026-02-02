@@ -1,0 +1,28 @@
+{
+  "name": "@ai-noti/opencode",
+  "version": "1.0.0",
+  "description": "OpenCode plugin adapter for ai-noti",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "bun build ./src/index.ts --outdir ./dist --target node && tsc --emitDeclarationOnly --declaration --outDir dist",
+    "test": "bun test",
+    "dev": "bun run --watch src/index.ts"
+  },
+  "peerDependencies": {
+    "@opencode-ai/plugin": ">=1.0.0"
+  },
+  "dependencies": {
+    "@ai-noti/core": "workspace:*"
+  },
+  "keywords": ["ai", "notification", "opencode", "plugin"],
+  "author": "Trong Nguyen",
+  "license": "MIT"
+}

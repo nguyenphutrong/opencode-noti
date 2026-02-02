@@ -1,0 +1,22 @@
+{
+  "name": "@ai-noti/cli",
+  "version": "1.0.0",
+  "description": "CLI for ai-noti - universal AI notification system",
+  "type": "module",
+  "bin": {
+    "ai-noti": "./dist/index.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "bun build ./src/index.ts --outdir ./dist --target node && tsc --emitDeclarationOnly --declaration --outDir dist",
+    "test": "bun test",
+    "dev": "bun run --watch src/index.ts"
+  },
+  "dependencies": {
+    "@ai-noti/core": "workspace:*"
+  },
+  "keywords": ["ai", "notification", "cli", "opencode", "claude-code"],
+  "author": "Trong Nguyen",
+  "license": "MIT"
+}
