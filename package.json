@@ -22,12 +22,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nguyenphutrong/opencode-noti.git"
+    "url": "git+https://github.com/nguyenphutrong/ai-noti.git"
   },
   "bugs": {
-    "url": "https://github.com/nguyenphutrong/opencode-noti/issues"
+    "url": "https://github.com/nguyenphutrong/ai-noti/issues"
   },
-  "homepage": "https://github.com/nguyenphutrong/opencode-noti#readme",
+  "homepage": "https://github.com/nguyenphutrong/ai-noti#readme",
   "devDependencies": {
     "@opencode-ai/plugin": "^1.0.224",
     "@types/bun": "latest",

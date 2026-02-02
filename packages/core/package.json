@@ -18,5 +18,14 @@
   },
   "keywords": ["ai", "notification", "opencode", "claude-code"],
   "author": "Trong Nguyen",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nguyenphutrong/ai-noti.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/nguyenphutrong/ai-noti/issues"
+  },
+  "homepage": "https://github.com/nguyenphutrong/ai-noti#readme"
 }

@@ -24,5 +24,14 @@
   },
   "keywords": ["ai", "notification", "opencode", "plugin"],
   "author": "Trong Nguyen",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nguyenphutrong/ai-noti.git",
+    "directory": "packages/opencode"
+  },
+  "bugs": {
+    "url": "https://github.com/nguyenphutrong/ai-noti/issues"
+  },
+  "homepage": "https://github.com/nguyenphutrong/ai-noti#readme"
 }
