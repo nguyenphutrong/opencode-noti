@@ -3,6 +3,7 @@ import { Command } from "commander";
 import { notifyCommand } from "./commands/notify";
 import { testCommand } from "./commands/test";
 import { configCommand } from "./commands/config";
+import { setupCommand } from "./commands/setup";
 
 const program = new Command();
 
@@ -29,5 +30,12 @@ program
   .command("config")
   .description("Show current configuration")
   .action(configCommand);
+
+program
+  .command("setup [platform]")
+  .description("Setup ai-noti for OpenCode or Claude Code")
+  .option("--non-interactive", "Run without prompts")
+  .option("--events <events>", "Comma-separated list of events (for non-interactive)")
+  .action(setupCommand);
 
 program.parse(process.argv);
