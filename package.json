@@ -1,0 +1,46 @@
+{
+  "name": "opencode-noti",
+  "version": "0.0.1",
+  "description": "Notification system for OpenCode",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "bun build ./src/index.ts --outdir ./dist --target node && bun run build:types",
+    "build:types": "tsc --emitDeclarationOnly --declaration --outDir dist",
+    "dev": "bun run --watch src/index.ts",
+    "prepublishOnly": "bun run build"
+  },
+  "keywords": [
+    "opencode",
+    "notification",
+    "cli"
+  ],
+  "author": "Trong Nguyen",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nguyenphutrong/opencode-noti.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nguyenphutrong/opencode-noti/issues"
+  },
+  "homepage": "https://github.com/nguyenphutrong/opencode-noti#readme",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
