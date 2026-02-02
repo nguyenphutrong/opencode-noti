@@ -24,12 +24,7 @@ Never miss when your AI assistant needs input or finishes a task. **ai-noti** pr
 
 ### For OpenCode
 
-```bash
-# Install the package
-bun add -g @ai-noti/cli
-```
-
-Add to your `opencode.json` or `opencode.jsonc`:
+Add to your `opencode.json` or `opencode.jsonc`
 
 ```json
 {
