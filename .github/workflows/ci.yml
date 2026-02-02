@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  checks: write
+  actions: read
+
+jobs:
+  test:
+    name: Test
+    runs-on: macos-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build packages
+        run: |
+          cd packages/core && bun run build
+          cd ../opencode && bun run build
+          cd ../cli && bun run build
+
+      - name: Run tests
+        run: bun test
+
+      - name: Verify CLI works
+        run: |
+          ./packages/cli/dist/index.js --help
+          ./packages/cli/dist/index.js --version

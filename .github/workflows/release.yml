@@ -1,0 +1,141 @@
+name: Release & Publish
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version bump (patch|minor|major)'
+        required: true
+        default: 'patch'
+
+permissions:
+  contents: write
+  id-token: write
+  packages: write
+
+jobs:
+  release:
+    name: Release & Publish
+    runs-on: macos-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build packages
+        run: |
+          cd packages/core && bun run build
+          cd ../opencode && bun run build
+          cd ../cli && bun run build
+
+      - name: Run tests
+        run: bun test
+
+      - name: Get version from tag or bump
+        id: version
+        run: |
+          if [[ "${{ github.event_name }}" == "push" ]]; then
+            # Extract version from tag (remove 'v' prefix)
+            VERSION="${GITHUB_REF#refs/tags/v}"
+            echo "new_version=$VERSION" >> $GITHUB_OUTPUT
+            echo "Using tag version: $VERSION"
+          else
+            # Manual trigger - bump version
+            VERSION_TYPE=${{ github.event.inputs.version || 'patch' }}
+            cd packages/core && npm version $VERSION_TYPE --no-git-tag-version
+            VERSION=$(npm pkg get version | tr -d '"')
+            cd ../opencode && npm version $VERSION --no-git-tag-version
+            cd ../cli && npm version $VERSION --no-git-tag-version
+            echo "new_version=$VERSION" >> $GITHUB_OUTPUT
+            echo "Bumped to version: $VERSION"
+          fi
+
+      - name: Sync versions across packages (for tag push)
+        if: github.event_name == 'push'
+        run: |
+          VERSION="${{ steps.version.outputs.new_version }}"
+          cd packages/core && npm version $VERSION --no-git-tag-version --allow-same-version
+          cd ../opencode && npm version $VERSION --no-git-tag-version --allow-same-version
+          cd ../cli && npm version $VERSION --no-git-tag-version --allow-same-version
+
+      - name: Commit version changes (manual trigger only)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          git add .
+          git commit -m "chore(release): v${{ steps.version.outputs.new_version }} [skip ci]" || echo "No changes to commit"
+          git tag "v${{ steps.version.outputs.new_version }}"
+          git push
+          git push origin "v${{ steps.version.outputs.new_version }}"
+
+      - name: Setup npm auth
+        run: echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" > .npmrc
+
+      - name: Publish @ai-noti/core
+        run: |
+          cd packages/core
+          npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @ai-noti/opencode
+        run: |
+          cd packages/opencode
+          npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @ai-noti/cli
+        run: |
+          cd packages/cli
+          npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Create GitHub Release
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: v${{ steps.version.outputs.new_version }}
+          release_name: Release v${{ steps.version.outputs.new_version }}
+          body: |
+            ## Changes
+            
+            See [CHANGELOG](./CHANGELOG.md) for details.
+            
+            ## Installation
+            
+            ### For OpenCode
+            ```bash
+            npm install -g @ai-noti/cli
+            ai-noti setup opencode
+            ```
+            
+            ### For Claude Code
+            ```bash
+            npm install -g @ai-noti/cli
+            ai-noti setup claude
+            ```
+          draft: false
+          prerelease: false
