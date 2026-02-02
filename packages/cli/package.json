@@ -14,7 +14,8 @@
     "dev": "bun run --watch src/index.ts"
   },
   "dependencies": {
-    "@ai-noti/core": "workspace:*"
+    "@ai-noti/core": "workspace:*",
+    "commander": "^12.1.0"
   },
   "keywords": ["ai", "notification", "cli", "opencode", "claude-code"],
   "author": "Trong Nguyen",
