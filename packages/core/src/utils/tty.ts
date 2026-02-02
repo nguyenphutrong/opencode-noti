@@ -1,17 +1,21 @@
-/**
- * Check if stdout is a TTY (terminal)
- */
 export function isTTY(): boolean {
+  if (process.env.AI_NOTI_FORCE_TTY === "1") {
+    return true;
+  }
   return process.stdout.isTTY === true;
 }
 
-/**
- * Check if running in a supported terminal for OSC 9
- */
 export function isOsc9SupportedTerminal(): boolean {
-  const termProgram = process.env.TERM_PROGRAM;
-  if (!termProgram) return false;
+  const termProgram = process.env.TERM_PROGRAM?.toLowerCase() || "";
   
-  // Ghostty and iTerm support OSC 9
-  return termProgram === "ghostty" || termProgram.includes("iTerm");
+  return (
+    termProgram === "ghostty" ||
+    termProgram.includes("iterm") ||
+    termProgram === "wezterm"
+  );
+}
+
+export function isKittyTerminal(): boolean {
+  const termProgram = process.env.TERM_PROGRAM?.toLowerCase() || "";
+  return termProgram === "kitty";
 }

@@ -6,6 +6,19 @@ const execAsync = promisify(exec);
 const lastNotifyTimes = new Map<string, number>();
 const DEBOUNCE_MS = 1000;
 
+let hasTerminalNotifier: boolean | null = null;
+
+async function checkTerminalNotifier(): Promise<boolean> {
+  if (hasTerminalNotifier !== null) return hasTerminalNotifier;
+  try {
+    await execAsync("which terminal-notifier");
+    hasTerminalNotifier = true;
+  } catch {
+    hasTerminalNotifier = false;
+  }
+  return hasTerminalNotifier;
+}
+
 function escapeShell(str: string): string {
   return str.replace(/"/g, '\\"');
 }
@@ -13,9 +26,14 @@ function escapeShell(str: string): string {
 async function sendOnMac(title: string, message: string): Promise<void> {
   const escapedTitle = escapeShell(title);
   const escapedMessage = escapeShell(message);
-  await execAsync(
-    `osascript -e 'display notification "${escapedMessage}" with title "${escapedTitle}"'`
-  );
+  
+  if (await checkTerminalNotifier()) {
+    await execAsync(`terminal-notifier -title "${escapedTitle}" -message "${escapedMessage}" -sound default`);
+  } else {
+    await execAsync(
+      `osascript -e 'display notification "${escapedMessage}" with title "${escapedTitle}"'`
+    );
+  }
 }
 
 async function sendOnLinux(title: string, message: string, timeout: number): Promise<void> {

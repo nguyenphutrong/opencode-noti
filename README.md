@@ -26,13 +26,10 @@ Never miss when your AI assistant needs input or finishes a task. **ai-noti** pr
 
 ```bash
 # Install the package
-npm install -g @ai-noti/cli
-
-# Run the setup wizard
-ai-noti setup opencode
+bun add -g @ai-noti/cli
 ```
 
-Or manually add to your `opencode.json`:
+Add to your `opencode.json` or `opencode.jsonc`:
 
 ```json
 {
@@ -44,24 +41,55 @@ Or manually add to your `opencode.json`:
 
 ```bash
 # Install the package
-npm install -g @ai-noti/cli
-
-# Run the setup wizard
-ai-noti setup claude
+bun add -g @ai-noti/cli
 ```
 
-This will add hooks to `~/.claude/settings.json`:
+Add hooks to `~/.claude/settings.json`:
 
 ```json
 {
   "hooks": {
-    "Stop": "ai-noti notify",
-    "PermissionRequest": "ai-noti notify",
-    "PostToolUseFailure": "ai-noti notify",
-    "SubagentStop": "ai-noti notify"
+    "Notification": [
+      {
+        "matcher": "permission_prompt",
+        "hooks": [{ "type": "command", "command": "ai-noti notify --event=permission" }]
+      },
+      {
+        "matcher": "idle_prompt",
+        "hooks": [{ "type": "command", "command": "ai-noti notify --event=complete" }]
+      },
+      {
+        "matcher": "elicitation_dialog",
+        "hooks": [{ "type": "command", "command": "ai-noti notify --event=question" }]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          { "type": "command", "command": "ai-noti notify --event=complete" }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "",
+        "hooks": [{ "type": "command", "command": "ai-noti notify --event=subagent_complete" }]
+      }
+    ]
   }
 }
 ```
+
+#### Notification Mapping
+
+| Claude Event | Hook | Matcher | ai-noti Event |
+|--------------|------|---------|---------------|
+| Permission prompt | Notification | `permission_prompt` | `permission` |
+| Task complete (idle) | Notification | `idle_prompt` | `complete` |
+| Task complete | Stop | (no matcher) | `complete` |
+| Subagent complete | SubagentStop | (no matcher) | `subagent_complete` |
+| Question/Elicitation | Notification | `elicitation_dialog` | `question` |
 
 ### Requirements
 
@@ -74,7 +102,7 @@ This will add hooks to `~/.claude/settings.json`:
 
 1. **Install globally:**
    ```bash
-   npm install -g @ai-noti/cli
+   bun add -g @ai-noti/cli
    ```
 
 2. **Run setup wizard:**
@@ -213,7 +241,7 @@ cp ~/.config/opencode/opencode-noti.json ~/ai-noti-backup.json
 # Remove "opencode-noti" from opencode.json
 
 # 3. Install new version
-npm install -g @ai-noti/cli
+bun add -g @ai-noti/cli
 ai-noti setup opencode
 
 # 4. Copy config to new location
