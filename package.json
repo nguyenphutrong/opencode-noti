@@ -37,8 +37,13 @@
   },
   "homepage": "https://github.com/nguyenphutrong/opencode-noti#readme",
   "devDependencies": {
+    "@opencode-ai/plugin": "^1.0.224",
     "@types/bun": "latest",
+    "@types/node": "^22.0.0",
     "typescript": "^5"
+  },
+  "peerDependencies": {
+    "@opencode-ai/plugin": ">=1.0.0"
   },
   "engines": {
     "node": ">=18"
