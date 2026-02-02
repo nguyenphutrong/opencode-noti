@@ -1,5 +1,0 @@
-$ bun build ./src/index.ts --outdir ./dist --target node && tsc --emitDeclarationOnly --declaration --outDir dist
-Bundled 2 modules in 3ms
-
-  index.js  13.35 KB  (entry point)
-
