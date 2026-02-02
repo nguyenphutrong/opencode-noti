@@ -1,9 +1,12 @@
 # opencode-noti
 
-A cross-platform notification plugin for [OpenCode](https://github.com/opencode-ai/opencode) that alerts you when tasks complete, errors occur, or user input is needed — so you can multitask without constantly watching the terminal.
+> **The answer to: "You hear a notification sound from an OpenCode workflow finishing. Which terminal tab was it?"**
+
+A cross-platform **clickable notification** plugin for [OpenCode](https://github.com/opencode-ai/opencode) that alerts you when tasks complete, errors occur, or user input is needed — so you can multitask without constantly watching the terminal. Click the notification to jump straight to the correct terminal tab.
 
 ## Features
 
+- **Clickable Notifications** — Click the notification to instantly focus the correct terminal tab — never guess "which tab was that?" again
 - **System Notifications** — Native desktop notifications on macOS, Linux, and Windows
 - **Sound Alerts** — Custom sound playback with cross-platform audio support
 - **OSC 9 Terminal Notifications** — In-terminal notifications for iTerm2, Ghostty, and compatible terminals
