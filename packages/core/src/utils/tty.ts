@@ -11,7 +11,8 @@ export function isOsc9SupportedTerminal(): boolean {
   return (
     termProgram === "ghostty" ||
     termProgram.includes("iterm") ||
-    termProgram === "wezterm"
+    termProgram === "wezterm" ||
+    termProgram === "kaku"
   );
 }
 

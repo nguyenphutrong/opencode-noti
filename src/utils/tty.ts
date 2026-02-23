@@ -9,9 +9,14 @@ export function isTTY(): boolean {
  * Check if running in a supported terminal for OSC 9
  */
 export function isOsc9SupportedTerminal(): boolean {
-  const termProgram = process.env.TERM_PROGRAM;
+  const termProgram = process.env.TERM_PROGRAM?.toLowerCase() || "";
   if (!termProgram) return false;
   
-  // Ghostty and iTerm support OSC 9
-  return termProgram === "ghostty" || termProgram.includes("iTerm");
+  // Ghostty, iTerm, WezTerm, and Kaku support OSC 9
+  return (
+    termProgram === "ghostty" ||
+    termProgram.includes("iterm") ||
+    termProgram === "wezterm" ||
+    termProgram === "kaku"
+  );
 }
