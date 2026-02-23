@@ -1,6 +1,6 @@
 {
   "name": "@ai-noti/core",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Core notification logic for ai-noti",
   "type": "module",
   "main": "dist/index.js",
@@ -16,7 +16,12 @@
     "test": "bun test",
     "dev": "bun run --watch src/index.ts"
   },
-  "keywords": ["ai", "notification", "opencode", "claude-code"],
+  "keywords": [
+    "ai",
+    "notification",
+    "opencode",
+    "claude-code"
+  ],
   "author": "Trong Nguyen",
   "license": "MIT",
   "repository": {

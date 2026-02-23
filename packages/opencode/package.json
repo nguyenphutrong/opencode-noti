@@ -1,6 +1,6 @@
 {
   "name": "@ai-noti/opencode",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "OpenCode plugin adapter for ai-noti",
   "type": "module",
   "main": "dist/index.js",
@@ -22,7 +22,12 @@
   "dependencies": {
     "@ai-noti/core": "workspace:*"
   },
-  "keywords": ["ai", "notification", "opencode", "plugin"],
+  "keywords": [
+    "ai",
+    "notification",
+    "opencode",
+    "plugin"
+  ],
   "author": "Trong Nguyen",
   "license": "MIT",
   "repository": {
